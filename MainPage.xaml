@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GSBNetRescue.Mobile.MainPage"
+             Title="GSBNetRescue"
+             BackgroundColor="#F1F5F9">
+
+    <VerticalStackLayout Padding="24" Spacing="18" VerticalOptions="Center">
+
+        <!-- Başlık -->
+        <Label Text="⚡ GSBNetRescue"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#1E293B"
+               HorizontalOptions="Center" />
+
+        <Label Text="Yurt WiFi Durum &amp; Hızlı Giriş Asistanı"
+               FontSize="14"
+               TextColor="#64748B"
+               HorizontalOptions="Center" />
+
+        <!-- Renkli Durum Kartı -->
+        <Frame x:Name="frmDurum"
+               BackgroundColor="#FEF3C7"
+               CornerRadius="16"
+               Padding="20"
+               HasShadow="True"
+               BorderColor="Transparent">
+            <VerticalStackLayout Spacing="6">
+                <Label x:Name="lblDurum"
+                       Text="🟡 Bağlantı kontrol ediliyor..."
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#92400E"
+                       HorizontalOptions="Center" />
+                <Label x:Name="lblAltBilgi"
+                       Text="Ağ durumu ve GSB giriş yönlendirmesi test ediliyor."
+                       FontSize="13"
+                       TextColor="#78350F"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Butonlar -->
+        <Button Text="🔍 Durumu Kontrol Et"
+                BackgroundColor="#3B82F6"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="52"
+                CornerRadius="12"
+                Clicked="OnKontrolClicked" />
+
+        <Button Text="🌐 GSB Giriş Ekranını Aç"
+                BackgroundColor="#10B981"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="52"
+                CornerRadius="12"
+                Clicked="OnGirisAcClicked" />
+
+        <!-- İşlem Göstergesi -->
+        <ActivityIndicator x:Name="indYukleniyor"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="#3B82F6" />
+
+    </VerticalStackLayout>
+</ContentPage>
